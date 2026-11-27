@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens extracted from the Figma file "Collabpspace, Team C".
+ * Values marked (derived) are not in Figma and are computed from the neighbouring token.
+ */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-rubik: var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
+
+  /* Brand */
+  --color-primary: #005afb;
+  --color-primary-hover: #0049c9; /* (derived) */
+  --color-primary-soft: #e6efff; /* (derived) 10% tint */
+  --color-link: #2563eb;
+
+  /* Surfaces */
+  --color-canvas: #f6f8fa; /* "BG color" */
+  --color-surface: #ffffff;
+  --color-field: #f9fafb; /* "Text Color/100" used as input fill */
+  --color-line: #f3f4f6; /* "BG label color" — card borders */
+  --color-outline: #cbd5e0; /* "Text Color/400" — input borders */
+
+  /* Text */
+  --color-ink: #000712;
+  --color-heading: #1f2937;
+  --color-body: #718096;
+  --color-muted: rgb(57 57 57 / 0.84);
+  --color-secondary: #27272b;
+  --color-secondary-700: #525256; /* Figma "Secondary" */
+  --color-secondary-100: #bcbcbd;
+  --color-secondary-50: #e9e9ea;
+
+  /* Support colours */
+  --color-danger: #db302a;
+  --color-success: #2ba52e;
+  --color-warning: #e6ba0e;
+  --color-pink: #fa2b75;
+  --color-danger-soft: #fbeaea;
+  --color-warning-soft: #fffae7;
+  --color-success-soft: #eaf6ea;
+  --color-orange-soft: #fff5e6;
+  --color-pink-soft: #fee9f1; /* (derived) */
+  --color-violet-soft: #f2eaf2;
+  --color-teal-soft: #e6f8f7;
+
+  /* Radii */
+  --radius-field: 12px;
+  --radius-card: 16px;
+  --radius-pill: 32px;
+
+  /* Shadows */
+  --shadow-auth: 0 4px 16px 0 rgb(0 0 0 / 0.16);
+  --shadow-nav: 0 1px 0 rgb(9 30 66 / 0.13), 0 2px 3px rgb(9 30 66 / 0.08);
+
+  /* Breakpoints: sm 640 mobile-landscape · md 768 tablet · lg 1024 laptop · xl 1280 desktop (Figma 1440) */
+  --breakpoint-xl: 80rem;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Visible keyboard focus everywhere, consistent with the primary colour.
+ * Kept in the base layer so `outline-none` can win on inputs that show focus on their wrapper;
+ * browsers match :focus-visible on text fields even on mouse click.
+ */
+@layer base {
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes cs-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
